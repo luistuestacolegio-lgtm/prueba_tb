@@ -1,249 +1,234 @@
-/* Reinicio básico para evitar desbordamientos en pantallas pequeñas */
-* {
+/* Variables de la paleta 60-30-10 */
+:root {
+  --fondo: #F7F9FC;          /* 60% Fondos */
+  --principal: #1F6F78;      /* 30% Header y títulos */
+  --accion: #FF8A3D;         /* 10% Solo botones de acción */
+  --texto: #1A202C;          /* Texto oscuro de alto contraste */
+  --blanco: #FFFFFF;
+  --borde: #CBD5E1;
+  --error: #B91C1C;
+  --ok: #166534;
+}
+
+/* Evita que el padding cause desbordamiento horizontal */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
-/* Asegura que el atributo hidden siempre oculte el elemento */
-[hidden] {
-  display: none !important;
-}
-
-/* Base tipográfica: mínimo 16px en todo el sitio */
+/* Tamaño de letra base mínimo de 16px en todo el sitio */
 html {
   font-size: 16px;
 }
 
 body {
+  margin: 0;
   font-family: Arial, Helvetica, sans-serif;
   font-size: 1rem; /* 16px */
   line-height: 1.5;
-  background-color: #F7F9FC; /* 60% Fondo */
-  color: #1A1A1A;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+  background-color: var(--fondo);
+  color: var(--texto);
 }
 
 img {
+  display: block;
   max-width: 100%;
   height: auto;
-  display: block;
 }
 
-/* ================= ENCABEZADO Y MENÚ (30%) ================= */
-.encabezado {
-  background-color: #1F6F78; /* 30% Header */
-  color: #FFFFFF;
-  padding: 1rem;
-}
-
-.contenedor-header {
-  max-width: 1100px;
+/* Contenedor centrado */
+.contenedor {
+  width: 100%;
+  max-width: 1120px;
   margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Clase utilitaria para ocultar pantallas y elementos */
+.oculto {
+  display: none !important;
+}
+
+/* Texto accesible solo para lectores de pantalla */
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+/* HEADER Y MENÚ */
+.encabezado {
+  background-color: var(--principal);
+  color: var(--blanco);
+  padding: 0.75rem 0;
+}
+
+.encabezado-contenido {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 0.75rem;
 }
 
 .logo {
-  color: #FFFFFF;
+  color: var(--blanco);
   text-decoration: none;
-  font-size: 1.5rem; /* 24px */
-  font-weight: bold;
-  letter-spacing: 1px;
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
 }
 
 .btn-menu {
-  background-color: transparent;
-  color: #FFFFFF;
-  border: 2px solid #FFFFFF;
+  display: none;
+  background-color: var(--blanco);
+  color: var(--principal);
+  border: 2px solid var(--blanco);
   border-radius: 6px;
-  font-size: 1.5rem; /* 24px */
-  padding: 0.25rem 0.75rem;
+  font-size: 1.25rem;
+  padding: 0.35rem 0.75rem;
   cursor: pointer;
 }
 
-/* Menú oculto por defecto en celular */
-.navegacion {
-  display: none;
-  width: 100%;
-}
-
-.navegacion.abierto {
-  display: block;
-}
-
-.lista-menu {
-  list-style: none;
+.menu {
   display: flex;
-  flex-direction: column;
   gap: 0.5rem;
-  padding-top: 0.5rem;
 }
 
 .enlace-menu {
-  display: block;
-  color: #FFFFFF;
-  text-decoration: none;
-  font-size: 1.125rem; /* 18px */
-  padding: 0.5rem 0.75rem;
+  background: transparent;
+  color: var(--blanco);
+  border: 2px solid transparent;
   border-radius: 6px;
+  padding: 0.5rem 0.85rem;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .enlace-menu.activo,
 .enlace-menu:hover {
-  background-color: rgba(255, 255, 255, 0.2);
-  font-weight: bold;
+  border-color: var(--blanco);
 }
 
-/* ================= CONTENEDOR PRINCIPAL ================= */
-.contenedor-principal {
-  flex: 1;
-  width: 100%;
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 1.25rem 1rem;
-}
-
+/* TÍTULOS */
 h1, h2, h3 {
-  color: #1F6F78; /* 30% Títulos */
+  color: var(--principal);
+  margin-top: 0;
 }
 
 h1 {
-  font-size: 1.75rem; /* 28px */
+  font-size: 1.75rem;
   margin-bottom: 1rem;
 }
 
 h2 {
-  font-size: 1.375rem; /* 22px */
+  font-size: 1.35rem;
   margin-bottom: 0.75rem;
 }
 
 h3 {
-  font-size: 1.25rem; /* 20px */
+  font-size: 1.15rem;
   margin-bottom: 0.5rem;
 }
 
-/* ================= BOTONES DE ACCIÓN (10%) ================= */
-/* #FF8A3D se usa EXCLUSIVAMENTE en botones de acción con texto oscuro */
+/* SECCIONES */
+.pantalla {
+  padding: 1.5rem 0 2.5rem;
+}
+
+/* BOTONES */
+/* Botón de acción: único uso de #FF8A3D con texto oscuro */
 .btn-accion {
-  background-color: #FF8A3D;
-  color: #1A1A1A;
-  border: 2px solid #1A1A1A;
+  background-color: var(--accion);
+  color: var(--texto);
+  border: 2px solid var(--texto);
   border-radius: 8px;
-  font-size: 1.0625rem; /* 17px */
-  font-weight: bold;
-  padding: 0.75rem 1.125rem;
+  padding: 0.75rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 700;
   cursor: pointer;
-  text-align: center;
 }
 
 .btn-accion:disabled {
-  opacity: 0.75;
-  cursor: default;
+  background-color: #E2E8F0;
+  color: #475569;
+  border-color: #94A3B8;
+  cursor: not-allowed;
 }
 
-/* ================= PANTALLA 0: INICIO ================= */
-.caja-presentacion {
-  background-color: #FFFFFF;
-  border: 2px solid #D9E2EC;
-  border-radius: 10px;
-  padding: 1.5rem;
-  margin-top: 1rem;
-}
-
-.texto-presentacion {
-  font-size: 1.125rem; /* 18px */
-  margin-bottom: 1.5rem;
-}
-
-/* ================= PANTALLA 1: PEDIR ================= */
-.bloque-buscador {
-  margin-bottom: 1rem;
-}
-
-.etiqueta-campo {
-  display: block;
-  font-weight: bold;
-  font-size: 1.0625rem; /* 17px */
-  margin-bottom: 0.4rem;
-}
-
-.barra-busqueda {
-  display: flex;
-  gap: 0.4rem;
-  width: 100%;
-}
-
-.barra-busqueda input {
-  flex: 1;
-  min-width: 0; /* Evita desbordamiento en 320px */
-  font-size: 1rem; /* 16px */
-  padding: 0.65rem 0.75rem;
-  border: 2px solid #1F6F78;
-  border-radius: 8px;
-  background-color: #FFFFFF;
-}
-
-.btn-herramienta {
-  background-color: #FFFFFF;
-  color: #1A1A1A;
-  border: 2px solid #1F6F78;
-  border-radius: 8px;
-  font-size: 1.125rem; /* 18px */
-  padding: 0.65rem 0.75rem;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-.texto-ayuda {
-  margin-top: 0.4rem;
-  font-size: 1rem;
-  color: #1F6F78;
-}
-
-.bloque-filtros {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1.25rem;
-}
-
+/* Botones secundarios (sin usar #FF8A3D) */
+.btn-secundario,
 .btn-filtro {
-  background-color: #FFFFFF;
-  color: #1F6F78;
-  border: 2px solid #1F6F78;
-  border-radius: 20px;
-  font-size: 1rem; /* 16px */
-  padding: 0.5rem 0.9rem;
+  background-color: var(--blanco);
+  color: var(--texto);
+  border: 2px solid var(--principal);
+  border-radius: 8px;
+  padding: 0.6rem 0.9rem;
+  font-size: 1rem;
+  font-weight: 700;
   cursor: pointer;
 }
 
 .btn-filtro.activo {
-  background-color: #1F6F78;
-  color: #FFFFFF;
-  font-weight: bold;
+  background-color: var(--principal);
+  color: var(--blanco);
 }
 
-.titulo-seccion {
-  margin-top: 0.5rem;
-  margin-bottom: 1rem;
+/* PANTALLA 0: INICIO */
+.caja-bienvenida {
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 1.5rem;
+  max-width: 680px;
 }
 
-.grid-tarjetas {
+/* PANTALLA 1: PEDIR */
+.buscador {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.buscador input {
+  flex: 1;
+  min-width: 0; /* Clave para no desbordar en 320px */
+  padding: 0.65rem;
+  font-size: 1rem;
+  border: 2px solid var(--principal);
+  border-radius: 8px;
+  background-color: var(--blanco);
+  color: var(--texto);
+}
+
+.texto-ayuda {
+  min-height: 1.5rem;
+  margin: 0 0 0.75rem;
+  color: var(--principal);
+  font-weight: 700;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.grilla-tarjetas {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: 1rem;
 }
 
 .tarjeta {
-  background-color: #FFFFFF;
-  border: 2px solid #D9E2EC;
-  border-radius: 10px;
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
   padding: 1rem;
   display: flex;
   flex-direction: column;
@@ -252,30 +237,39 @@ h3 {
 
 .etiqueta-ia {
   align-self: flex-start;
-  background-color: #E6F0F2;
-  color: #1F6F78;
-  font-weight: bold;
-  font-size: 1rem; /* 16px */
-  padding: 0.25rem 0.65rem;
+  background-color: var(--fondo);
+  color: var(--principal);
+  border: 1px solid var(--principal);
   border-radius: 6px;
+  padding: 0.25rem 0.6rem;
+  font-size: 1rem;
+  font-weight: 700;
 }
 
-.precio-producto {
-  font-size: 1.25rem; /* 20px */
-  font-weight: bold;
+.tarjeta img {
+  width: 100%;
+  border-radius: 8px;
 }
 
-.estado-stock {
-  font-weight: bold;
-  font-size: 1rem; /* 16px */
+.producto,
+.precio,
+.estado {
+  margin: 0;
 }
 
-.estado-stock.disponible {
-  color: #1B5E20;
+.precio {
+  font-size: 1.2rem;
+  font-weight: 700;
 }
 
-.estado-stock.agotado {
-  color: #B71C1C;
+.estado.disponible {
+  color: var(--ok);
+  font-weight: 700;
+}
+
+.estado.agotado {
+  color: var(--error);
+  font-weight: 700;
 }
 
 .acciones-tarjeta {
@@ -286,195 +280,168 @@ h3 {
   padding-top: 0.5rem;
 }
 
-.acciones-tarjeta .btn-accion {
+.acciones-tarjeta button {
   flex: 1;
 }
 
-.btn-descartar {
-  background-color: #E2E8F0;
-  color: #1A1A1A;
-  border: 2px solid #94A3B8;
-  border-radius: 8px;
-  font-size: 1rem; /* 16px */
-  padding: 0.75rem 0.9rem;
-  cursor: pointer;
-}
-
-.pie-seccion {
+.barra-continuar {
   margin-top: 1.5rem;
 }
 
-.pie-seccion .btn-accion {
-  width: 100%;
-}
-
-/* ================= PANTALLA 2: CONFIRMAR PEDIDO ================= */
-.caja-blanca {
-  background-color: #FFFFFF;
-  border: 2px solid #D9E2EC;
-  border-radius: 10px;
+/* PANTALLA 2: CONFIRMAR PEDIDO */
+.caja-resumen,
+.formulario,
+.tarjeta-estado {
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
   padding: 1.25rem;
   margin-bottom: 1.25rem;
+  max-width: 680px;
 }
 
 .lista-carrito {
-  list-style: disc inside;
-  margin-bottom: 0.75rem;
+  padding-left: 1.25rem;
+  margin: 0 0 1rem;
 }
 
-.lista-carrito li {
-  margin-bottom: 0.4rem;
+.total-carrito {
+  font-size: 1.2rem;
+  margin: 0;
 }
 
-.texto-total {
-  font-size: 1.25rem; /* 20px */
-  border-top: 1px solid #D9E2EC;
-  padding-top: 0.75rem;
-}
-
-.grupo-campo {
-  border: none;
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
   margin-bottom: 1rem;
 }
 
-.opciones-entrega {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.25rem;
+.campo label {
+  font-weight: 700;
 }
 
-.etiqueta-radio {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 1.0625rem; /* 17px */
-  cursor: pointer;
-}
-
-.etiqueta-radio input {
-  width: 1.25rem;
-  height: 1.25rem;
-}
-
-select,
-input[type="text"],
-input[type="tel"] {
+.campo input,
+.campo select {
   width: 100%;
-  font-size: 1rem; /* 16px */
   padding: 0.7rem;
-  border: 2px solid #1F6F78;
+  font-size: 1rem;
+  border: 2px solid var(--principal);
   border-radius: 8px;
-  background-color: #FFFFFF;
+  background-color: var(--blanco);
+  color: var(--texto);
 }
 
 .mensaje-error {
-  color: #B71C1C;
-  font-weight: bold;
-  font-size: 1rem; /* 16px */
-  margin-bottom: 1rem;
+  color: var(--error);
+  font-weight: 700;
+  min-height: 1.5rem;
+  margin: 0 0 1rem;
 }
 
-/* ================= PANTALLA 3: MIS PEDIDOS ================= */
-.tarjeta-estado {
-  background-color: #FFFFFF;
-  border-left: 6px solid #1F6F78;
-  border-top: 2px solid #D9E2EC;
-  border-right: 2px solid #D9E2EC;
-  border-bottom: 2px solid #D9E2EC;
-  border-radius: 10px;
-  padding: 1.25rem;
-  margin-bottom: 1.5rem;
+/* PANTALLA 3: MIS PEDIDOS */
+.estado-actual {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ok);
+  margin: 0;
 }
 
-.estado-destacado {
-  font-size: 1.25rem; /* 20px */
-  font-weight: bold;
-  color: #1A1A1A;
-}
-
-.lista-historial {
+.lista-ultimos {
   list-style: none;
+  padding: 0;
+  margin: 0;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  max-width: 680px;
 }
 
-.item-historial {
-  background-color: #FFFFFF;
-  border: 2px solid #D9E2EC;
-  border-radius: 10px;
+.item-pedido {
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
   padding: 1rem;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 0.75rem;
 }
 
-/* ================= VENTANA EMERGENTE (MODAL) ================= */
+.item-pedido p {
+  margin: 0.25rem 0 0;
+}
+
+/* MODAL DE CONFIRMACIÓN */
 .modal-fondo {
   position: fixed;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.65);
+  background-color: rgba(26, 32, 44, 0.7);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 1rem;
-  z-index: 100;
 }
 
 .modal-caja {
-  background-color: #FFFFFF;
-  border: 3px solid #1F6F78;
+  background-color: var(--blanco);
+  border: 2px solid var(--principal);
   border-radius: 12px;
   padding: 1.5rem;
-  max-width: 440px;
   width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
+  max-width: 460px;
 }
 
-.nota-simulacion {
-  background-color: #F7F9FC;
-  border: 1px solid #1F6F78;
+.aviso-simulacion {
+  background-color: var(--fondo);
+  border-left: 4px solid var(--principal);
   padding: 0.75rem;
-  border-radius: 6px;
-  font-weight: bold;
+  font-weight: 700;
 }
 
-/* ================= PIE DE PÁGINA ================= */
-.pie-pagina {
-  background-color: #1F6F78;
-  color: #FFFFFF;
+/* FOOTER */
+.pie {
+  background-color: var(--principal);
+  color: var(--blanco);
+  padding: 1rem 0;
   text-align: center;
-  padding: 1rem;
-  margin-top: 2rem;
 }
 
-/* ================= RESPONSIVE TABLET Y ESCRITORIO ================= */
-@media (min-width: 768px) {
-  .btn-menu {
-    display: none;
-  }
+.pie p {
+  margin: 0;
+}
 
-  .navegacion {
-    display: block;
-    width: auto;
-  }
-
-  .lista-menu {
-    flex-direction: row;
-    padding-top: 0;
-  }
-
-  .grid-tarjetas {
+/* RESPONSIVE: TABLET (<= 768px) */
+@media (max-width: 768px) {
+  .grilla-tarjetas {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (min-width: 1024px) {
-  .grid-tarjetas {
-    grid-template-columns: repeat(3, 1fr);
+/* RESPONSIVE: CELULAR (<= 600px, cubre 390px y 320px) */
+@media (max-width: 600px) {
+  .btn-menu {
+    display: block;
+  }
+
+  .menu {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    padding-top: 0.5rem;
+  }
+
+  .menu.abierto {
+    display: flex;
+  }
+
+  .enlace-menu {
+    text-align: left;
+    width: 100%;
+  }
+
+  .grilla-tarjetas {
+    grid-template-columns: 1fr;
   }
 }

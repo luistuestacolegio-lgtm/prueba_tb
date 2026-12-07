@@ -1,241 +1,236 @@
-// Arreglo donde guardamos los productos agregados al carrito
+// 1. ESTADO DE LA APLICACIÓN (productos agregados al carrito)
 let carrito = [];
 
-// 1. SELECCIÓN DE ELEMENTOS DEL DOM
-const btnMenu = document.getElementById("btn-menu");
-const menuPrincipal = document.getElementById("menu-principal");
-const enlacesMenu = document.querySelectorAll(".enlace-menu");
-const logoInicio = document.querySelector(".logo");
-const pantallas = document.querySelectorAll(".pantalla");
+// 2. SELECCIÓN DE ELEMENTOS DEL DOM
+const pantallas = document.querySelectorAll('.pantalla');
+const botonesNavegacion = document.querySelectorAll('[data-ir]');
+const enlacesMenu = document.querySelectorAll('.enlace-menu');
 
-// Elementos de Inicio y navegación entre pantallas
-const btnEmpezar = document.getElementById("btn-empezar");
-const btnIrConfirmar = document.getElementById("btn-ir-confirmar");
+const btnMenu = document.getElementById('btn-menu');
+const menuPrincipal = document.getElementById('menu-principal');
 
-// Elementos de Pantalla 1: Pedir
-const inputBusqueda = document.getElementById("input-busqueda");
-const btnLupa = document.getElementById("btn-lupa");
-const btnMicrofono = document.getElementById("btn-microfono");
-const estadoBusqueda = document.getElementById("estado-busqueda");
-const botonesFiltro = document.querySelectorAll(".btn-filtro");
-const contenedorTarjetas = document.getElementById("contenedor-tarjetas");
-const botonesAgregar = document.querySelectorAll(".btn-agregar");
-const botonesDescartar = document.querySelectorAll(".btn-descartar");
-const cantidadCarrito = document.getElementById("cantidad-carrito");
+const formBuscador = document.getElementById('form-buscador');
+const inputBuscar = document.getElementById('input-buscar');
+const btnMicrofono = document.getElementById('btn-microfono');
+const mensajeBusqueda = document.getElementById('mensaje-busqueda');
 
-// Elementos de Pantalla 2: Confirmar pedido
-const listaCarrito = document.getElementById("lista-carrito");
-const totalCarrito = document.getElementById("total-carrito");
-const formConfirmar = document.getElementById("form-confirmar");
-const campoHorario = document.getElementById("campo-horario");
-const campoNombre = document.getElementById("campo-nombre");
-const campoCelular = document.getElementById("campo-celular");
-const mensajeValidacion = document.getElementById("mensaje-validacion");
+const botonesFiltro = document.querySelectorAll('.btn-filtro');
+const listaTarjetas = document.getElementById('lista-tarjetas');
+const tarjetas = document.querySelectorAll('.tarjeta');
+const contadorCarrito = document.getElementById('contador-carrito');
 
-// Elementos de Pantalla 3: Mis pedidos
-const botonesRepetir = document.querySelectorAll(".btn-repetir");
+const listaCarrito = document.getElementById('lista-carrito');
+const totalCarrito = document.getElementById('total-carrito');
+const formConfirmar = document.getElementById('form-confirmar');
+const campoModalidad = document.getElementById('modalidad');
+const campoHorario = document.getElementById('horario');
+const campoNombre = document.getElementById('nombre');
+const campoCelular = document.getElementById('celular');
+const mensajeError = document.getElementById('mensaje-error');
 
-// Elementos de la ventana emergente (Modal)
-const modalConfirmacion = document.getElementById("modal-confirmacion");
-const detalleHorarioModal = document.getElementById("detalle-horario-modal");
-const btnVolverModal = document.getElementById("btn-volver-modal");
+const modalConfirmacion = document.getElementById('modal-confirmacion');
+const textoModal = document.getElementById('texto-modal');
+const btnVolverModal = document.getElementById('btn-volver-modal');
 
-// 2. FUNCIÓN PARA CAMBIAR DE PANTALLA
-function mostrarPantalla(idPantalla) {
-  // Oculta todas las secciones y muestra solo la elegida
-  pantallas.forEach((seccion) => {
-    seccion.hidden = seccion.id !== idPantalla;
+const botonesRepetir = document.querySelectorAll('.btn-repetir');
+
+// 3. FUNCIÓN PARA CAMBIAR DE PANTALLA
+function mostrarPantalla(idDestino) {
+  // Ocultamos todas las secciones y mostramos solo la elegida
+  pantallas.forEach((pantalla) => {
+    pantalla.classList.toggle('oculto', pantalla.id !== idDestino);
   });
 
-  // Actualiza qué enlace del menú se ve activo
+  // Resaltamos el botón activo en el menú superior
   enlacesMenu.forEach((enlace) => {
-    if (enlace.dataset.pantalla === idPantalla) {
-      enlace.classList.add("activo");
-    } else {
-      enlace.classList.remove("activo");
-    }
+    enlace.classList.toggle('activo', enlace.dataset.ir === idDestino);
   });
 
-  // Cierra el menú móvil si estaba abierto
-  menuPrincipal.classList.remove("abierto");
-  btnMenu.setAttribute("aria-expanded", "false");
+  // Cerramos el menú móvil después de elegir una opción
+  menuPrincipal.classList.remove('abierto');
+  btnMenu.setAttribute('aria-expanded', 'false');
+
+  // Si entramos a Confirmar pedido, actualizamos el resumen
+  if (idDestino === 'confirmar') {
+    actualizarResumenCarrito();
+  }
 }
 
-// 3. MENÚ HAMBURGUESA EN CELULAR
-btnMenu.addEventListener("click", () => {
-  const estaAbierto = menuPrincipal.classList.toggle("abierto");
-  btnMenu.setAttribute("aria-expanded", String(estaAbierto));
-});
-
-// Navegación desde el menú superior y logo
-enlacesMenu.forEach((enlace) => {
-  enlace.addEventListener("click", (evento) => {
+// 4. EVENTOS DE NAVEGACIÓN Y MENÚ MÓVIL
+botonesNavegacion.forEach((boton) => {
+  boton.addEventListener('click', (evento) => {
     evento.preventDefault();
-    mostrarPantalla(enlace.dataset.pantalla);
+    mostrarPantalla(boton.dataset.ir);
   });
 });
 
-logoInicio.addEventListener("click", (evento) => {
+btnMenu.addEventListener('click', () => {
+  const estaAbierto = menuPrincipal.classList.toggle('abierto');
+  btnMenu.setAttribute('aria-expanded', String(estaAbierto));
+});
+
+// 5. BUSCADOR (LUPA Y MICRÓFONO)
+formBuscador.addEventListener('submit', (evento) => {
   evento.preventDefault();
-  mostrarPantalla("inicio");
-});
-
-// Botón en Inicio para ir a Pedir
-btnEmpezar.addEventListener("click", () => {
-  mostrarPantalla("pedir");
-});
-
-// Botón en Pedir para ir a Confirmar pedido
-btnIrConfirmar.addEventListener("click", () => {
-  mostrarPantalla("confirmar");
-});
-
-// 4. BUSCADOR Y FILTROS EN PANTALLA 1
-function filtrarPorTexto() {
-  const texto = inputBusqueda.value.toLowerCase().trim();
-  const tarjetas = contenedorTarjetas.querySelectorAll(".tarjeta");
+  const texto = inputBuscar.value.trim().toLowerCase();
 
   tarjetas.forEach((tarjeta) => {
-    const contenido = tarjeta.textContent.toLowerCase();
-    tarjeta.hidden = !contenido.includes(texto);
+    if (tarjeta.dataset.descartada === 'true') return;
+    const contenido = (tarjeta.dataset.puesto + ' ' + tarjeta.dataset.producto).toLowerCase();
+    tarjeta.classList.toggle('oculto', !contenido.includes(texto));
   });
 
-  estadoBusqueda.textContent = texto
-    ? `Mostrando resultados para: "${inputBusqueda.value}"`
-    : "";
-}
-
-btnLupa.addEventListener("click", filtrarPorTexto);
-inputBusqueda.addEventListener("input", filtrarPorTexto);
-
-btnMicrofono.addEventListener("click", () => {
-  estadoBusqueda.textContent = "Micrófono listo: dicta el producto que buscas.";
-  inputBusqueda.focus();
+  mensajeBusqueda.textContent = texto
+    ? `Mostrando resultados para "${texto}".`
+    : 'Mostrando todos los productos disponibles.';
 });
 
-// Ordenar tarjetas según el filtro seleccionado
+btnMicrofono.addEventListener('click', () => {
+  // Simulación sencilla para principiantes sin APIs externas
+  inputBuscar.value = 'pollo';
+  mensajeBusqueda.textContent = 'Búsqueda por voz simulada: "pollo". Presiona la lupa para filtrar.';
+});
+
+// 6. FILTROS (POR CERCANÍA, PRECIO Y CALIFICACIÓN)
 botonesFiltro.forEach((boton) => {
-  boton.addEventListener("click", () => {
-    botonesFiltro.forEach((b) => b.classList.remove("activo"));
-    boton.classList.add("activo");
+  boton.addEventListener('click', () => {
+    botonesFiltro.forEach((b) => b.classList.remove('activo'));
+    boton.classList.add('activo');
 
-    const criterio = boton.dataset.filtro;
-    const tarjetas = Array.from(contenedorTarjetas.querySelectorAll(".tarjeta"));
+    const tipo = boton.dataset.filtro;
+    const arregloTarjetas = Array.from(listaTarjetas.children);
 
-    tarjetas.sort((a, b) => {
-      if (criterio === "precio") {
+    arregloTarjetas.sort((a, b) => {
+      if (tipo === 'precio') {
         return Number(a.dataset.precio) - Number(b.dataset.precio);
       }
-      if (criterio === "calificacion") {
+      if (tipo === 'calificacion') {
         return Number(b.dataset.calificacion) - Number(a.dataset.calificacion);
       }
+      // Por cercanía (1 es más cercano)
       return Number(a.dataset.cercania) - Number(b.dataset.cercania);
     });
 
-    tarjetas.forEach((tarjeta) => contenedorTarjetas.appendChild(tarjeta));
+    arregloTarjetas.forEach((tarjeta) => listaTarjetas.appendChild(tarjeta));
   });
 });
 
-// 5. BOTONES "AGREGAR" Y "DESCARTAR"
+// 7. BOTONES "AGREGAR" Y "DESCARTAR" DE CADA TARJETA
+tarjetas.forEach((tarjeta) => {
+  const btnAgregar = tarjeta.querySelector('.btn-agregar');
+  const btnDescartar = tarjeta.querySelector('.btn-descartar');
+
+  btnAgregar.addEventListener('click', () => {
+    const id = tarjeta.dataset.id;
+    const yaExiste = carrito.some((item) => item.id === id);
+
+    if (!yaExiste) {
+      carrito.push({
+        id: id,
+        puesto: tarjeta.dataset.puesto,
+        producto: tarjeta.dataset.producto,
+        precio: Number(tarjeta.dataset.precio)
+      });
+      // Criterio de aceptación: cambiar el texto del botón a "✓ Agregado"
+      btnAgregar.textContent = '✓ Agregado';
+    } else {
+      carrito = carrito.filter((item) => item.id !== id);
+      btnAgregar.textContent = 'Agregar';
+    }
+
+    contadorCarrito.textContent = String(carrito.length);
+  });
+
+  btnDescartar.addEventListener('click', () => {
+    tarjeta.dataset.descartada = 'true';
+    tarjeta.classList.add('oculto');
+  });
+});
+
+// 8. ACTUALIZAR RESUMEN DEL CARRITO (PANTALLA 2)
 function actualizarResumenCarrito() {
-  cantidadCarrito.textContent = carrito.length;
-  listaCarrito.innerHTML = "";
+  listaCarrito.innerHTML = '';
 
   if (carrito.length === 0) {
-    listaCarrito.innerHTML = "<li>No has agregado productos todavía.</li>";
-    totalCarrito.textContent = "0.00";
+    const li = document.createElement('li');
+    li.textContent = 'Aún no has agregado productos.';
+    listaCarrito.appendChild(li);
+    totalCarrito.textContent = 'S/ 0.00';
     return;
   }
 
-  let suma = 0;
+  let total = 0;
+
   carrito.forEach((item) => {
-    const li = document.createElement("li");
-    li.textContent = `${item.producto} — S/ ${item.precio.toFixed(2)}`;
+    total += item.precio;
+    const li = document.createElement('li');
+    li.textContent = `${item.producto} (${item.puesto}) — S/ ${item.precio.toFixed(2)}`;
     listaCarrito.appendChild(li);
-    suma += item.precio;
   });
 
-  totalCarrito.textContent = suma.toFixed(2);
+  totalCarrito.textContent = `S/ ${total.toFixed(2)}`;
 }
 
-botonesAgregar.forEach((boton) => {
-  boton.addEventListener("click", () => {
-    const id = boton.dataset.id;
-    const producto = boton.dataset.producto;
-    const precio = Number(boton.dataset.precio);
-
-    // Agrega al carrito si aún no estaba agregado
-    const yaExiste = carrito.some((item) => item.id === id);
-    if (!yaExiste) {
-      carrito.push({ id, producto, precio });
-    }
-
-    // Cambia el texto del botón según el criterio de aceptación
-    boton.textContent = "✓ Agregado";
-    boton.disabled = true;
-
-    actualizarResumenCarrito();
-  });
-});
-
-botonesDescartar.forEach((boton) => {
-  boton.addEventListener("click", () => {
-    const tarjeta = boton.closest(".tarjeta");
-    tarjeta.remove();
-  });
-});
-
-// 6. VALIDACIÓN Y CONFIRMACIÓN DE PEDIDO (PANTALLA 2)
-formConfirmar.addEventListener("submit", (evento) => {
+// 9. VALIDACIÓN Y CONFIRMACIÓN DEL PEDIDO (PANTALLA 2)
+formConfirmar.addEventListener('submit', (evento) => {
   evento.preventDefault();
 
+  const modalidad = campoModalidad.value.trim();
   const horario = campoHorario.value.trim();
   const nombre = campoNombre.value.trim();
   const celular = campoCelular.value.trim();
 
-  // Validaciones paso a paso
+  // Verificamos que haya productos en el carrito
   if (carrito.length === 0) {
-    mensajeValidacion.textContent = "Agrega al menos un producto en la pantalla Pedir antes de confirmar.";
+    mensajeError.textContent = 'Primero debes agregar al menos un producto en la pantalla Pedir.';
     return;
   }
 
-  if (horario === "") {
-    mensajeValidacion.textContent = "Selecciona un horario para tu pedido.";
+  // Verificamos campos vacíos
+  if (!modalidad) {
+    mensajeError.textContent = 'Por favor, selecciona si prefieres Recojo o Delivery.';
     return;
   }
 
-  if (nombre === "") {
-    mensajeValidacion.textContent = "Escribe tu nombre para continuar.";
+  if (!horario) {
+    mensajeError.textContent = 'Por favor, elige un horario de entrega.';
     return;
   }
 
-  // Verifica que el celular tenga exactamente 9 números
-  const celularValido = /^\d{9}$/.test(celular);
-  if (!celularValido) {
-    mensajeValidacion.textContent = "El celular debe tener exactamente 9 dígitos numéricos.";
+  if (!nombre) {
+    mensajeError.textContent = 'Por favor, escribe tu nombre completo.';
     return;
   }
 
-  // Si todo es correcto, limpia errores y muestra la ventana emergente
-  mensajeValidacion.textContent = "";
-  detalleHorarioModal.textContent = `Horario elegido: ${horario}.`;
-  modalConfirmacion.hidden = false;
+  // Verificamos que el celular tenga exactamente 9 dígitos numéricos
+  if (!/^\d{9}$/.test(celular)) {
+    mensajeError.textContent = 'El celular debe tener exactamente 9 dígitos numéricos (sin espacios ni letras).';
+    return;
+  }
+
+  // Si todo es correcto, limpiamos el error y mostramos la ventana emergente
+  mensajeError.textContent = '';
+  textoModal.textContent =
+    `Gracias, ${nombre}. Tu pedido (${modalidad}) ha sido registrado para el horario de las ${horario}.`;
+  modalConfirmacion.classList.remove('oculto');
 });
 
-// Botón "Volver" dentro de la ventana emergente
-btnVolverModal.addEventListener("click", () => {
-  modalConfirmacion.hidden = true;
+// Botón "Volver" de la ventana emergente
+btnVolverModal.addEventListener('click', () => {
+  modalConfirmacion.classList.add('oculto');
+  mostrarPantalla('mis-pedidos');
 });
 
-// 7. BOTÓN "REPETIR" EN MIS PEDIDOS (PANTALLA 3)
+// 10. BOTÓN "REPETIR" EN MIS PEDIDOS (PANTALLA 3)
 botonesRepetir.forEach((boton) => {
-  boton.addEventListener("click", () => {
-    const id = boton.dataset.id;
-    const producto = boton.dataset.producto;
-    const precio = Number(boton.dataset.precio);
-
-    carrito = [{ id, producto, precio }];
-    actualizarResumenCarrito();
-    mostrarPantalla("confirmar");
+  boton.addEventListener('click', () => {
+    carrito = [{
+      id: 'repetido-' + Date.now(),
+      puesto: boton.dataset.puesto,
+      producto: boton.dataset.producto,
+      precio: Number(boton.dataset.precio)
+    }];
+    contadorCarrito.textContent = String(carrito.length);
+    mostrarPantalla('confirmar');
   });
 });
