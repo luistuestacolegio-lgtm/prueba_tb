@@ -1,0 +1,480 @@
+/* Reinicio básico para evitar desbordamientos en pantallas pequeñas */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Asegura que el atributo hidden siempre oculte el elemento */
+[hidden] {
+  display: none !important;
+}
+
+/* Base tipográfica: mínimo 16px en todo el sitio */
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem; /* 16px */
+  line-height: 1.5;
+  background-color: #F7F9FC; /* 60% Fondo */
+  color: #1A1A1A;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ================= ENCABEZADO Y MENÚ (30%) ================= */
+.encabezado {
+  background-color: #1F6F78; /* 30% Header */
+  color: #FFFFFF;
+  padding: 1rem;
+}
+
+.contenedor-header {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.logo {
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 1.5rem; /* 24px */
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.btn-menu {
+  background-color: transparent;
+  color: #FFFFFF;
+  border: 2px solid #FFFFFF;
+  border-radius: 6px;
+  font-size: 1.5rem; /* 24px */
+  padding: 0.25rem 0.75rem;
+  cursor: pointer;
+}
+
+/* Menú oculto por defecto en celular */
+.navegacion {
+  display: none;
+  width: 100%;
+}
+
+.navegacion.abierto {
+  display: block;
+}
+
+.lista-menu {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+}
+
+.enlace-menu {
+  display: block;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 1.125rem; /* 18px */
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+}
+
+.enlace-menu.activo,
+.enlace-menu:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  font-weight: bold;
+}
+
+/* ================= CONTENEDOR PRINCIPAL ================= */
+.contenedor-principal {
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem;
+}
+
+h1, h2, h3 {
+  color: #1F6F78; /* 30% Títulos */
+}
+
+h1 {
+  font-size: 1.75rem; /* 28px */
+  margin-bottom: 1rem;
+}
+
+h2 {
+  font-size: 1.375rem; /* 22px */
+  margin-bottom: 0.75rem;
+}
+
+h3 {
+  font-size: 1.25rem; /* 20px */
+  margin-bottom: 0.5rem;
+}
+
+/* ================= BOTONES DE ACCIÓN (10%) ================= */
+/* #FF8A3D se usa EXCLUSIVAMENTE en botones de acción con texto oscuro */
+.btn-accion {
+  background-color: #FF8A3D;
+  color: #1A1A1A;
+  border: 2px solid #1A1A1A;
+  border-radius: 8px;
+  font-size: 1.0625rem; /* 17px */
+  font-weight: bold;
+  padding: 0.75rem 1.125rem;
+  cursor: pointer;
+  text-align: center;
+}
+
+.btn-accion:disabled {
+  opacity: 0.75;
+  cursor: default;
+}
+
+/* ================= PANTALLA 0: INICIO ================= */
+.caja-presentacion {
+  background-color: #FFFFFF;
+  border: 2px solid #D9E2EC;
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-top: 1rem;
+}
+
+.texto-presentacion {
+  font-size: 1.125rem; /* 18px */
+  margin-bottom: 1.5rem;
+}
+
+/* ================= PANTALLA 1: PEDIR ================= */
+.bloque-buscador {
+  margin-bottom: 1rem;
+}
+
+.etiqueta-campo {
+  display: block;
+  font-weight: bold;
+  font-size: 1.0625rem; /* 17px */
+  margin-bottom: 0.4rem;
+}
+
+.barra-busqueda {
+  display: flex;
+  gap: 0.4rem;
+  width: 100%;
+}
+
+.barra-busqueda input {
+  flex: 1;
+  min-width: 0; /* Evita desbordamiento en 320px */
+  font-size: 1rem; /* 16px */
+  padding: 0.65rem 0.75rem;
+  border: 2px solid #1F6F78;
+  border-radius: 8px;
+  background-color: #FFFFFF;
+}
+
+.btn-herramienta {
+  background-color: #FFFFFF;
+  color: #1A1A1A;
+  border: 2px solid #1F6F78;
+  border-radius: 8px;
+  font-size: 1.125rem; /* 18px */
+  padding: 0.65rem 0.75rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.texto-ayuda {
+  margin-top: 0.4rem;
+  font-size: 1rem;
+  color: #1F6F78;
+}
+
+.bloque-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.btn-filtro {
+  background-color: #FFFFFF;
+  color: #1F6F78;
+  border: 2px solid #1F6F78;
+  border-radius: 20px;
+  font-size: 1rem; /* 16px */
+  padding: 0.5rem 0.9rem;
+  cursor: pointer;
+}
+
+.btn-filtro.activo {
+  background-color: #1F6F78;
+  color: #FFFFFF;
+  font-weight: bold;
+}
+
+.titulo-seccion {
+  margin-top: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.grid-tarjetas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.tarjeta {
+  background-color: #FFFFFF;
+  border: 2px solid #D9E2EC;
+  border-radius: 10px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.etiqueta-ia {
+  align-self: flex-start;
+  background-color: #E6F0F2;
+  color: #1F6F78;
+  font-weight: bold;
+  font-size: 1rem; /* 16px */
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+}
+
+.precio-producto {
+  font-size: 1.25rem; /* 20px */
+  font-weight: bold;
+}
+
+.estado-stock {
+  font-weight: bold;
+  font-size: 1rem; /* 16px */
+}
+
+.estado-stock.disponible {
+  color: #1B5E20;
+}
+
+.estado-stock.agotado {
+  color: #B71C1C;
+}
+
+.acciones-tarjeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.acciones-tarjeta .btn-accion {
+  flex: 1;
+}
+
+.btn-descartar {
+  background-color: #E2E8F0;
+  color: #1A1A1A;
+  border: 2px solid #94A3B8;
+  border-radius: 8px;
+  font-size: 1rem; /* 16px */
+  padding: 0.75rem 0.9rem;
+  cursor: pointer;
+}
+
+.pie-seccion {
+  margin-top: 1.5rem;
+}
+
+.pie-seccion .btn-accion {
+  width: 100%;
+}
+
+/* ================= PANTALLA 2: CONFIRMAR PEDIDO ================= */
+.caja-blanca {
+  background-color: #FFFFFF;
+  border: 2px solid #D9E2EC;
+  border-radius: 10px;
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.lista-carrito {
+  list-style: disc inside;
+  margin-bottom: 0.75rem;
+}
+
+.lista-carrito li {
+  margin-bottom: 0.4rem;
+}
+
+.texto-total {
+  font-size: 1.25rem; /* 20px */
+  border-top: 1px solid #D9E2EC;
+  padding-top: 0.75rem;
+}
+
+.grupo-campo {
+  border: none;
+  margin-bottom: 1rem;
+}
+
+.opciones-entrega {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.etiqueta-radio {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 1.0625rem; /* 17px */
+  cursor: pointer;
+}
+
+.etiqueta-radio input {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+select,
+input[type="text"],
+input[type="tel"] {
+  width: 100%;
+  font-size: 1rem; /* 16px */
+  padding: 0.7rem;
+  border: 2px solid #1F6F78;
+  border-radius: 8px;
+  background-color: #FFFFFF;
+}
+
+.mensaje-error {
+  color: #B71C1C;
+  font-weight: bold;
+  font-size: 1rem; /* 16px */
+  margin-bottom: 1rem;
+}
+
+/* ================= PANTALLA 3: MIS PEDIDOS ================= */
+.tarjeta-estado {
+  background-color: #FFFFFF;
+  border-left: 6px solid #1F6F78;
+  border-top: 2px solid #D9E2EC;
+  border-right: 2px solid #D9E2EC;
+  border-bottom: 2px solid #D9E2EC;
+  border-radius: 10px;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.estado-destacado {
+  font-size: 1.25rem; /* 20px */
+  font-weight: bold;
+  color: #1A1A1A;
+}
+
+.lista-historial {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.item-historial {
+  background-color: #FFFFFF;
+  border: 2px solid #D9E2EC;
+  border-radius: 10px;
+  padding: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+/* ================= VENTANA EMERGENTE (MODAL) ================= */
+.modal-fondo {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 100;
+}
+
+.modal-caja {
+  background-color: #FFFFFF;
+  border: 3px solid #1F6F78;
+  border-radius: 12px;
+  padding: 1.5rem;
+  max-width: 440px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.nota-simulacion {
+  background-color: #F7F9FC;
+  border: 1px solid #1F6F78;
+  padding: 0.75rem;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+/* ================= PIE DE PÁGINA ================= */
+.pie-pagina {
+  background-color: #1F6F78;
+  color: #FFFFFF;
+  text-align: center;
+  padding: 1rem;
+  margin-top: 2rem;
+}
+
+/* ================= RESPONSIVE TABLET Y ESCRITORIO ================= */
+@media (min-width: 768px) {
+  .btn-menu {
+    display: none;
+  }
+
+  .navegacion {
+    display: block;
+    width: auto;
+  }
+
+  .lista-menu {
+    flex-direction: row;
+    padding-top: 0;
+  }
+
+  .grid-tarjetas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid-tarjetas {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

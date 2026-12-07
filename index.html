@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CASERITA - Mercados de Lima</title>
+  <!-- Enlace obligatorio a la hoja de estilos -->
+  <link rel="stylesheet" href="css/estilos.css">
+  <!-- Enlace obligatorio al archivo JavaScript con defer -->
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+
+  <!-- ENCABEZADO COMÚN A TODAS LAS PANTALLAS -->
+  <header class="encabezado">
+    <div class="contenedor-header">
+      <a href="#inicio" class="logo" data-pantalla="inicio">CASERITA</a>
+
+      <!-- Botón hamburguesa visible solo en celular -->
+      <button
+        type="button"
+        id="btn-menu"
+        class="btn-menu"
+        aria-expanded="false"
+        aria-controls="menu-principal"
+        aria-label="Abrir menú de navegación">
+        ☰
+      </button>
+
+      <!-- Menú de navegación principal -->
+      <nav id="menu-principal" class="navegacion" aria-label="Menú principal">
+        <ul class="lista-menu">
+          <li><a href="#inicio" class="enlace-menu activo" data-pantalla="inicio">Inicio</a></li>
+          <li><a href="#pedir" class="enlace-menu" data-pantalla="pedir">Pedir</a></li>
+          <li><a href="#mis-pedidos" class="enlace-menu" data-pantalla="mis-pedidos">Mis pedidos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="contenedor-principal">
+
+    <!-- PANTALLA 0: INICIO (Presentación inicial) -->
+    <section id="inicio" class="pantalla" aria-labelledby="titulo-inicio">
+      <div class="caja-presentacion">
+        <h1 id="titulo-inicio">Bienvenido a CASERITA</h1>
+        <p class="texto-presentacion">
+          Compra productos frescos en los puestos de tu mercado de Lima de manera sencilla,
+          revisando precios claros del día y el estado de tu pedido.
+        </p>
+        <button type="button" id="btn-empezar" class="btn-accion">
+          Ir a pedir productos
+        </button>
+      </div>
+    </section>
+
+    <!-- PANTALLA 1: PEDIR -->
+    <section id="pedir" class="pantalla" aria-labelledby="titulo-pedir" hidden>
+      <h1 id="titulo-pedir">Pedir en el mercado</h1>
+
+      <!-- Buscador con lupa y micrófono -->
+      <div class="bloque-buscador">
+        <label for="input-busqueda" class="etiqueta-campo">Buscar producto o puesto</label>
+        <div class="barra-busqueda">
+          <input
+            type="search"
+            id="input-busqueda"
+            placeholder="Ejemplo: pollo, papa amarilla...">
+          <button type="button" id="btn-lupa" class="btn-herramienta" aria-label="Buscar">
+            🔍
+          </button>
+          <button type="button" id="btn-microfono" class="btn-herramienta" aria-label="Buscar por voz">
+            🎤
+          </button>
+        </div>
+        <p id="estado-busqueda" class="texto-ayuda" aria-live="polite"></p>
+      </div>
+
+      <!-- Filtros de ordenamiento -->
+      <div class="bloque-filtros" role="group" aria-label="Filtros de establecimientos">
+        <button type="button" class="btn-filtro activo" data-filtro="cercania">Por cercanía</button>
+        <button type="button" class="btn-filtro" data-filtro="precio">Por precio</button>
+        <button type="button" class="btn-filtro" data-filtro="calificacion">Por calificación</button>
+      </div>
+
+      <!-- Sección de recomendaciones -->
+      <h2 class="titulo-seccion">Establecimientos recomendados por IA</h2>
+
+      <div id="contenedor-tarjetas" class="grid-tarjetas">
+
+        <!-- Tarjeta 1 -->
+        <article class="tarjeta" data-cercania="1" data-precio="18.50" data-calificacion="4.9">
+          <span class="etiqueta-ia">Sugerido por IA</span>
+          <img
+            src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='180' viewBox='0 0 320 180'><rect width='320' height='180' fill='%23E6F0F2'/><text x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='22' fill='%231F6F78'>Pollo entero fresco</text></svg>"
+            alt="Pollo entero fresco en Puesto Don Lucho">
+          <h3 class="nombre-puesto">Puesto Don Lucho</h3>
+          <p class="nombre-producto">Pollo entero fresco (1 unid.)</p>
+          <p class="precio-producto">S/ 18.50</p>
+          <p class="estado-stock disponible">Disponible</p>
+          <div class="acciones-tarjeta">
+            <button
+              type="button"
+              class="btn-accion btn-agregar"
+              data-id="1"
+              data-producto="Pollo entero fresco - Puesto Don Lucho"
+              data-precio="18.50">
+              Agregar
+            </button>
+            <button type="button" class="btn-descartar">Descartar</button>
+          </div>
+        </article>
+
+        <!-- Tarjeta 2 -->
+        <article class="tarjeta" data-cercania="2" data-precio="4.50" data-calificacion="4.8">
+          <span class="etiqueta-ia">Sugerido por IA</span>
+          <img
+            src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='180' viewBox='0 0 320 180'><rect width='320' height='180' fill='%23E6F0F2'/><text x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='22' fill='%231F6F78'>Papa amarilla (1 kg)</text></svg>"
+            alt="Papa amarilla tumbay en Verdulería Doña Rosa">
+          <h3 class="nombre-puesto">Verdulería Doña Rosa</h3>
+          <p class="nombre-producto">Papa amarilla tumbay (1 kg)</p>
+          <p class="precio-producto">S/ 4.50</p>
+          <p class="estado-stock disponible">Disponible</p>
+          <div class="acciones-tarjeta">
+            <button
+              type="button"
+              class="btn-accion btn-agregar"
+              data-id="2"
+              data-producto="Papa amarilla tumbay - Verdulería Doña Rosa"
+              data-precio="4.50">
+              Agregar
+            </button>
+            <button type="button" class="btn-descartar">Descartar</button>
+          </div>
+        </article>
+
+        <!-- Tarjeta 3 -->
+        <article class="tarjeta" data-cercania="3" data-precio="3.80" data-calificacion="4.7">
+          <span class="etiqueta-ia">Sugerido por IA</span>
+          <img
+            src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='180' viewBox='0 0 320 180'><rect width='320' height='180' fill='%23E6F0F2'/><text x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='22' fill='%231F6F78'>Mandarina sin pepa</text></svg>"
+            alt="Mandarina sin pepa en Frutería El Sol">
+          <h3 class="nombre-puesto">Frutería El Sol</h3>
+          <p class="nombre-producto">Mandarina sin pepa (1 kg)</p>
+          <p class="precio-producto">S/ 3.80</p>
+          <p class="estado-stock agotado">Agotado</p>
+          <div class="acciones-tarjeta">
+            <button type="button" class="btn-accion btn-agregar" disabled>
+              Agregar
+            </button>
+            <button type="button" class="btn-descartar">Descartar</button>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Botón para avanzar a la Pantalla 2 -->
+      <div class="pie-seccion">
+        <button type="button" id="btn-ir-confirmar" class="btn-accion">
+          Continuar a confirmar pedido (<span id="cantidad-carrito">0</span>)
+        </button>
+      </div>
+    </section>
+
+    <!-- PANTALLA 2: CONFIRMAR PEDIDO -->
+    <section id="confirmar" class="pantalla" aria-labelledby="titulo-confirmar" hidden>
+      <h1 id="titulo-confirmar">Confirmar pedido</h1>
+
+      <!-- Resumen del carrito -->
+      <div class="caja-blanca">
+        <h2>Resumen del carrito</h2>
+        <ul id="lista-carrito" class="lista-carrito">
+          <li>No has agregado productos todavía.</li>
+        </ul>
+        <p class="texto-total">Total a pagar: <strong>S/ <span id="total-carrito">0.00</span></strong></p>
+      </div>
+
+      <!-- Formulario de entrega y datos -->
+      <form id="form-confirmar" class="caja-blanca" novalidate>
+        <fieldset class="grupo-campo">
+          <legend class="etiqueta-campo">Tipo de entrega</legend>
+          <div class="opciones-entrega">
+            <label class="etiqueta-radio">
+              <input type="radio" name="modalidad" value="Delivery" checked>
+              Delivery
+            </label>
+            <label class="etiqueta-radio">
+              <input type="radio" name="modalidad" value="Recojo">
+              Recojo
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="grupo-campo">
+          <label for="campo-horario" class="etiqueta-campo">Horario</label>
+          <select id="campo-horario" name="horario">
+            <option value="">Selecciona un horario</option>
+            <option value="10:00 - 11:00">10:00 - 11:00</option>
+            <option value="12:00 - 13:00">12:00 - 13:00</option>
+            <option value="18:00 - 19:00">18:00 - 19:00</option>
+          </select>
+        </div>
+
+        <div class="grupo-campo">
+          <label for="campo-nombre" class="etiqueta-campo">Nombre</label>
+          <input type="text" id="campo-nombre" name="nombre" placeholder="Escribe tu nombre">
+        </div>
+
+        <div class="grupo-campo">
+          <label for="campo-celular" class="etiqueta-campo">Celular (9 dígitos)</label>
+          <input type="tel" id="campo-celular" name="celular" maxlength="9" placeholder="Ejemplo: 987654321">
+        </div>
+
+        <!-- Mensaje de validación en texto -->
+        <p id="mensaje-validacion" class="mensaje-error" role="alert" aria-live="assertive"></p>
+
+        <button type="submit" id="btn-confirmar-pedido" class="btn-accion">
+          Confirmar pedido
+        </button>
+      </form>
+    </section>
+
+    <!-- PANTALLA 3: MIS PEDIDOS -->
+    <section id="mis-pedidos" class="pantalla" aria-labelledby="titulo-pedidos" hidden>
+      <h1 id="titulo-pedidos">Mis pedidos</h1>
+
+      <!-- Tarjeta de estado actual -->
+      <article class="tarjeta-estado">
+        <h2>Pedido en curso</h2>
+        <p class="estado-destacado">En camino · llega a las 19:00</p>
+      </article>
+
+      <!-- Lista de últimos pedidos -->
+      <h2 class="titulo-seccion">Últimos pedidos</h2>
+      <ul class="lista-historial">
+        <li class="item-historial">
+          <div class="info-historial">
+            <p><strong>Pollo entero fresco - Puesto Don Lucho</strong></p>
+            <p>Total: S/ 18.50</p>
+          </div>
+          <button
+            type="button"
+            class="btn-accion btn-repetir"
+            data-id="1"
+            data-producto="Pollo entero fresco - Puesto Don Lucho"
+            data-precio="18.50">
+            Repetir
+          </button>
+        </li>
+        <li class="item-historial">
+          <div class="info-historial">
+            <p><strong>Papa amarilla tumbay - Verdulería Doña Rosa</strong></p>
+            <p>Total: S/ 4.50</p>
+          </div>
+          <button
+            type="button"
+            class="btn-accion btn-repetir"
+            data-id="2"
+            data-producto="Papa amarilla tumbay - Verdulería Doña Rosa"
+            data-precio="4.50">
+            Repetir
+          </button>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- VENTANA EMERGENTE DE CONFIRMACIÓN -->
+  <div id="modal-confirmacion" class="modal-fondo" role="dialog" aria-modal="true" aria-labelledby="titulo-modal" hidden>
+    <div class="modal-caja">
+      <h2 id="titulo-modal">Pedido confirmado</h2>
+      <p id="detalle-horario-modal"></p>
+      <p class="nota-simulacion">Esta confirmación es una simulación.</p>
+      <button type="button" id="btn-volver-modal" class="btn-accion">Volver</button>
+    </div>
+  </div>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="pie-pagina">
+    <p>CASERITA · Pedidos en mercados de Lima</p>
+  </footer>
+
+</body>
+</html>
